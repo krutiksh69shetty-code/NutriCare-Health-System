@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f8f4">
+  <title>NutriCare | Health & Nutrition Awareness</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand sidebar-brand" href="#home" aria-label="NutriCare home">
+        <span class="brand-mark">✿</span>
+        <span class="brand-name">NutriCare<small>Eat Healthy. Live Better.</small></span>
+      </a>
+      <div class="sidebar-caption">YOUR WELLNESS SPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="active" href="#home"><span>⌂</span>Home</a>
+        <a href="#tools"><span>▦</span>BMI Calculator</a>
+        <a href="#tools"><span>💧</span>Water Tracker</a>
+        <a href="#tools"><span>☾</span>Sleep Tracker</a>
+        <a href="#learn"><span>♡</span>Health Awareness</a>
+        <a href="#nutrition"><span>🥗</span>Nutrition Guide</a>
+        <a href="#quiz"><span>?</span>Quiz</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">🥑 <span><b>Eat a rainbow</b><small>Choose a variety of foods.</small></span></div>
+        <button class="side-login" id="openAuth">Login / Register</button>
+        <button class="side-login" id="logoutBtn" hidden>Logout</button>
+      </div>
+    </aside>
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-welcome"><span class="welcome-leaf">✿</span><span><b>Welcome to NutriCare</b><small>Eat healthy. Live better.</small></span></div>
+        <div class="account-actions">
+          <button class="top-cta" id="openAuthTop">Login / Register</button>
+        </div>
+      </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="pulse"></span> YOUR EVERYDAY WELLNESS COMPANION</div>
+          <h1>Small healthy<br>choices. <em>Big changes.</em></h1>
+          <p class="hero-text">Understand your health, build better habits, and make nutrition a natural part of your day.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#tools">Explore health tools <span>→</span></a>
+            <a class="text-link" href="#nutrition">Discover nutrition <span>↗</span></a>
+          </div>
+          <div class="hero-footnote"><span class="check">✓</span> Simple guidance <i></i> Practical tools <i></i> Learn at your pace</div>
+        </div>
+        <div class="hero-art" aria-label="Healthy food illustration">
+          <div class="orb orb-one"></div><div class="orb orb-two"></div>
+          <div class="food-card">
+            <div class="food-label">A LITTLE MORE BALANCE</div>
+            <div class="food-bowl">
+              <div class="bowl-half greens"></div><div class="bowl-quarter grains"></div><div class="bowl-quarter protein"></div>
+              <div class="bowl-center"></div>
+            </div>
+            <div class="food-caption"><strong>Eat well, feel well.</strong><span>Make every plate count.</span></div>
+          </div>
+          <div class="float-note water-note"><span class="note-icon blue">≈</span><span><b>Stay hydrated</b><small>One glass at a time</small></span></div>
+          <div class="float-note leaf-note"><span class="note-icon green">✦</span><span><b>Choose variety</b><small>Colour your plate</small></span></div>
+          <div class="sparkle s1">✳</div><div class="sparkle s2">✦</div>
+        </div>
+      </section>
+
+      <section class="stats-row" aria-label="NutriCare highlights">
+        <div><span class="stat-icon">01</span><span><b>Know your body</b><small>Understand simple health measures</small></span></div>
+        <div><span class="stat-icon">02</span><span><b>Build good habits</b><small>Track everyday wellness goals</small></span></div>
+        <div><span class="stat-icon">03</span><span><b>Learn with confidence</b><small>Explore practical nutrition basics</small></span></div>
+      </section>
+
+      <!-- LOGIN AND REGISTRATION -->
+      <section class="auth-section" id="authSection" hidden>
+        <div class="auth-card">
+          <div class="eyebrow">WELCOME TO NUTRICARE</div>
+          <h2 id="authTitle">Create your account</h2>
+          <p id="authDescription">Register to securely save your personal health records.</p>
+
+          <form id="authForm">
+            <label for="authName" id="nameLabel">Full name</label>
+            <input id="authName" type="text" placeholder="Enter your name" autocomplete="name">
+
+            <label for="authEmail">Email address</label>
+            <input id="authEmail" type="email" placeholder="Enter your email" autocomplete="email" required>
+
+            <label for="authPassword">Password</label>
+            <input id="authPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+
+            <button class="button primary full" id="authSubmit" type="submit">Create account</button>
+          </form>
+
+          <button class="reset-button" id="forgotPassword" type="button">Forgot password?</button>
+          <p id="authMessage" role="status" aria-live="polite"></p>
+
+          <div class="auth-switch">
+            <span id="authSwitchText">Already have an account?</span>
+            <button type="button" id="switchAuth">Login</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section tools-section" id="tools">
+        <div class="section-heading">
+          <div><div class="eyebrow">YOUR WELLNESS DASHBOARD</div><h2>Health tools, made simple.</h2><p>Small check-ins can help you understand your daily habits.</p></div>
+          <span class="section-tag">INTERACTIVE TOOLS</span>
+        </div>
+        <div class="tool-grid">
+          <article class="tool-card water-card">
+  <div class="card-top">
+    <span class="tool-icon blue">≈</span>
+    <span class="card-kicker">DAILY HABIT</span>
+  </div>
+
+  <h3>Water tracker</h3>
+  <p>Track your water intake and view your daily history.</p>
+
+  <div class="water-display">
+    <strong id="waterTotal">0</strong>
+    <span> / 8 glasses</span>
+  </div>
+
+  <div class="progress-track">
+    <div id="waterProgress"></div>
+  </div>
+
+  <div class="water-actions">
+  <button class="button primary" id="addWater">+ Add a glass</button>
+
+  <button class="button secondary" id="resetWater">
+    Reset today's water
+  </button>
+</div>
+
+  <div class="water-message" id="waterMessage">
+    Every glass is a good step.
+  </div>
+
+  <div class="water-history">
+    <h4>Water history</h4>
+    <label for="waterHistoryDate">Choose date</label>
+    <input type="date" id="waterHistoryDate">
+    <div id="waterHistoryList">Your water records will appear here.</div>
+  </div>
+</article>
+
+<article class="tool-card bmi-card">
+  <div class="card-top">
+    <span class="tool-icon violet">↗</span>
+    <span class="card-kicker">BODY CHECK-IN</span>
+  </div>
+  <h3>BMI calculator</h3>
+  <p>Estimate your Body Mass Index using your height and weight.</p>
+  <div class="input-row">
+    <label>Height <span>cm</span><input id="height" type="number" min="50" max="250" placeholder="e.g. 170"></label>
+    <label>Weight <span>kg</span><input id="weight" type="number" min="10" max="500" placeholder="e.g. 65"></label>
+  </div>
+  <button class="button primary full" id="bmiBtn">Calculate and save BMI <span>→</span></button>
+  <div class="result-box" id="bmiResult" aria-live="polite">Your result will appear here.</div>
+  <div class="water-history bmi-history"><h4>BMI history</h4><div id="bmiHistory">Log in to view your saved BMI records.</div></div>
+  <small class="disclaimer">BMI is a general screening measure, not a diagnosis. Adult ranges may not apply to children, teens, pregnant people or athletes.</small>
+</article>
+
+<article class="tool-card sleep-card">
+  <div class="card-top">
+    <span class="tool-icon blue">☾</span>
+    <span class="card-kicker">DAILY HABIT</span>
+  </div>
+
+  <h3>Sleep tracker</h3>
+  <p>Record your sleeping and waking times.</p>
+
+  <div class="bp-inputs">
+    <label for="sleepTime">Bedtime</label>
+    <input type="time" id="sleepTime">
+
+    <label for="wakeTime">Wake-up time</label>
+    <input type="time" id="wakeTime">
+  </div>
+
+  <button class="button primary" id="saveSleep">
+    Save sleep record
+  </button>
+
+  <div id="sleepMessage" class="water-message">
+    Track your daily sleep.
+  </div>
+
+  <div class="water-history">
+    <h4>Sleep history</h4>
+    <div id="sleepHistory">Your sleep records will appear here.</div>
+  </div>
+</article>
+
+<article class="tool-card tip-card">
+            <div class="card-top"><span class="tool-icon amber">✦</span><span class="card-kicker">TODAY'S REMINDER</span></div>
+            <h3>Healthy habits add up.</h3>
+            <p>You do not need to change everything at once. Start with one achievable habit and build from there.</p>
+            <div class="tip-bottom"><span>ONE STEP AT A TIME</span><span class="tip-star">✳</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="nutrition-section" id="nutrition">
+        <div class="nutrition-visual">
+          <div class="plate-ring"><div class="plate-large"><div class="plate-veg"><span>½</span><small>Vegetables<br>& fruits</small></div><div class="plate-grain"><span>¼</span><small>Whole<br>grains</small></div><div class="plate-protein"><span>¼</span><small>Protein<br>foods</small></div></div></div>
+          <div class="plate-caption">A simple balanced-plate guide</div>
+        </div>
+        <div class="nutrition-copy">
+          <div class="eyebrow">NUTRITION MADE CLEAR</div>
+          <h2>A balanced plate<br>is a <em>good place to start.</em></h2>
+          <p>Enjoy a variety of foods across the day. A balanced diet can look different for different people, cultures, and needs.</p>
+          <div class="nutrition-list">
+            <div><span class="list-dot dot-green"></span><span><b>Vegetables & fruits</b><small>Add colour, fibre, vitamins and minerals.</small></span></div>
+            <div><span class="list-dot dot-gold"></span><span><b>Whole grains</b><small>Try oats, ragi, jowar, whole wheat or brown rice.</small></span></div>
+            <div><span class="list-dot dot-orange"></span><span><b>Protein foods</b><small>Include dal, beans, chickpeas, eggs, milk or other options.</small></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section learn-section" id="learn">
+        <div class="section-heading">
+          <div><div class="eyebrow">AWARENESS CORNER</div><h2>Knowledge supports wellbeing.</h2><p>Learn a few basics about common health topics.</p></div>
+          <span class="section-tag">LEARN & UNDERSTAND</span>
+        </div>
+        <div class="learn-grid">
+          <article class="learn-card"><span class="learn-symbol rose">+</span><h3>Anaemia</h3><p>When the blood does not have enough healthy red blood cells or haemoglobin.</p><div class="learn-fact">EXPLORE <span>Causes, signs, iron-rich foods and care.</span></div><button class="learn-open" type="button" data-topic="anaemia">Explore Anaemia <span>→</span></button></article>
+          <article class="learn-card"><span class="learn-symbol blue-bg">◉</span><h3>Diabetes</h3><p>A condition that affects how the body manages glucose (blood sugar).</p><div class="learn-fact">EXPLORE <span>Types, symptoms, food choices and management.</span></div><button class="learn-open" type="button" data-topic="diabetes">Explore Diabetes <span>→</span></button></article>
+          <article class="learn-card"><span class="learn-symbol gold-bg">↗</span><h3>Obesity</h3><p>A complex health condition involving excess body fat that may affect health.</p><div class="learn-fact">EXPLORE <span>Risk factors, health effects and supportive habits.</span></div><button class="learn-open" type="button" data-topic="obesity">Explore Obesity <span>→</span></button></article>
+          <article class="learn-card"><span class="learn-symbol green-bg">✿</span><h3>Malnutrition</h3><p>When the body receives too little, too much or an unbalanced amount of nutrients.</p><div class="learn-fact">EXPLORE <span>Types, warning signs and balanced nutrition.</span></div><button class="learn-open" type="button" data-topic="malnutrition">Explore Malnutrition <span>→</span></button></article>
+        </div>
+        <section class="awareness-detail" id="awarenessDetail" hidden aria-live="polite">
+          <button class="awareness-back" id="awarenessBack" type="button">← Back to all topics</button>
+          <div class="awareness-detail-heading"><span class="eyebrow">NUTRICARE LEARNING GUIDE</span><h3 id="awarenessTitle"></h3><p id="awarenessIntro"></p></div>
+          <div class="awareness-detail-grid" id="awarenessContent"></div>
+          <p class="awareness-medical-note">Educational information only. These suggestions do not diagnose or treat a condition. Individual needs vary. Speak with a qualified doctor or registered dietitian for personal advice. Do not start supplements or stop prescribed treatment without medical guidance.</p>
+        </section>
+      </section>
+
+      <section class="quiz-section" id="quiz">
+        <div class="quiz-intro"><div class="eyebrow">CHECK WHAT YOU KNOW</div><h2>Quick nutrition<br><em>knowledge check.</em></h2><p>Try these short questions and see what you remember.</p><div class="quiz-badge">5 QUESTIONS <span>·</span> JUST FOR LEARNING</div></div>
+        <div class="quiz-panel">
+          <div class="quiz-meta"><span id="questionCount">QUESTION 1 OF 5</span><span id="scoreLabel">SCORE: 0</span></div>
+          <div class="quiz-progress"><div id="quizProgress"></div></div>
+          <h3 id="questionText">Which nutrient is important for building and repairing body tissues?</h3>
+          <div class="answers" id="answers"></div>
+          <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
+          <div class="quiz-footer"><button class="button primary" id="nextQuestion" disabled>Next question →</button><button class="reset-button" id="restartQuiz">Start again</button></div>
+        </div>
+      </section>
+
+      <section class="closing">
+        <div><div class="eyebrow">YOUR JOURNEY STARTS HERE</div><h2>Learn a little. Practise a little.<br><em>Feel the difference.</em></h2></div>
+        <a class="button light-button" href="#home">Back to top ↑</a>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand" href="#home"><span class="brand-mark">N</span><span class="brand-name">NutriCare<small>HEALTH & NUTRITION</small></span></a>
+      <p>Health & Nutrition Awareness System</p>
+      <small>Educational information only. Not a substitute for professional medical advice.</small>
+      <div class="copyright">© <span id="year"></span> NutriCare</div>
+    </footer>
+    </div>
+  </div>
+  <script>
+    document.getElementById('openAuthTop')?.addEventListener('click', () => document.getElementById('openAuth')?.click());
+  </script>
+</body>
+</html>
